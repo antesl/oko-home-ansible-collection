@@ -1,4 +1,5 @@
 *.tar.gz
 __pycache__/
+.ansible/
 .cache/
 .molecule/
