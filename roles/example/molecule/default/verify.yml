@@ -1,0 +1,38 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  vars:
+    example_state_dir: "{{ lookup('env', 'EXAMPLE_STATE_DIR') | default('/tmp/oko-home-example', true) }}"
+  tasks:
+    - name: Stat the example state directory
+      ansible.builtin.stat:
+        path: "{{ example_state_dir }}"
+      register: example_state
+
+    - name: Assert that the example state directory exists
+      ansible.builtin.assert:
+        that:
+          - example_state.stat.exists
+          - example_state.stat.isdir
+        fail_msg: "Expected directory {{ example_state_dir }} to exist"
+        success_msg: "Directory {{ example_state_dir }} exists"
+
+    - name: Assert the directory mode
+      ansible.builtin.assert:
+        that:
+          - example_state.stat.mode == "0755"
+        fail_msg: "Expected mode 0755, got {{ example_state.stat.mode }}"
+        success_msg: "Directory {{ example_state_dir }} has mode 0755"
+
+    - name: Stat the rendered status page
+      ansible.builtin.stat:
+        path: "{{ example_state_dir }}/status.html"
+      register: example_status_page
+
+    - name: Assert that the status page was rendered
+      ansible.builtin.assert:
+        that:
+          - example_status_page.stat.exists
+        fail_msg: "Expected {{ example_state_dir }}/status.html to exist"
+        success_msg: "Status page {{ example_state_dir }}/status.html exists"

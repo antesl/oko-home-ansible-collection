@@ -1,0 +1,23 @@
+---
+# yamllint config for the public collection oko.home.
+#
+# The style follows the private repository: 120 characters per line (the
+# usual ansible convention) instead of the default 80.
+extends: default
+
+ignore: |
+  .cache/
+  .molecule/
+  __pycache__/
+
+rules:
+  line-length:
+    max: 120
+  braces:
+    max-spaces-inside: 1
+  comments:
+    min-spaces-from-content: 1
+  comments-indentation: false
+  octal-values:
+    forbid-implicit-octal: true
+    forbid-explicit-octal: true

@@ -1,0 +1,17 @@
+# Linter config for the public collection oko.home.
+#
+# The file exists for the [tool.black] section only: black reads its config
+# from pyproject.toml and from nowhere else.
+#
+# There is no [project] or [build-system] section on purpose: the repository
+# is not a Python package, it is a collection with a few helper scripts.
+
+[tool.black]
+# 120 - the same limit as in .yamllint ("120 is the limit for ansible").
+line-length = 120
+
+# py311 - the oldest interpreter the collection is tested with.
+target-version = ["py311"]
+
+# Explicit exclusions, in addition to .gitignore.
+extend-exclude = '/(\.molecule|\.cache|__pycache__)/'

@@ -81,7 +81,14 @@ ansible-galaxy collection install -r requirements.yml
 - `roles/` — роли коллекции (см. [roles/README.md](roles/README.md))
 - `playbooks/` — playbook-примеры (см. [playbooks/README.md](playbooks/README.md))
 - `docs/` — схема ролей, соглашения, примеры (см. [docs/README.md](docs/README.md))
-- `.github/workflows/` — план CI-гейтов (рабочие workflow — задача 0.8 проекта)
+- `.github/workflows/` — CI-гейты публичного репозитория (см. [.github/workflows/README.md](.github/workflows/README.md))
+
+## CI
+
+Гейты публичного репозитория: yamllint → ansible-lint → black/jinjalint →
+syntax-check всех ролей и плейбуков → molecule (роль-пример) → проверка на
+приватные данные. Описание шагов, пинов и локального запуска — в
+[`.github/workflows/README.md`](.github/workflows/README.md).
 
 ## Сборка локально
 
