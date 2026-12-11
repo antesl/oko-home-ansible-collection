@@ -14,3 +14,5 @@
 - name: Report the example directory
   ansible.builtin.debug:
     msg: "oko.home.example manages {{ example_state_dir }}"
+- name: Run a command without changed_when
+  ansible.builtin.command: /bin/true
