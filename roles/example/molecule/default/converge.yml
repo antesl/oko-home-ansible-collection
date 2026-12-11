@@ -1,0 +1,10 @@
+---
+- name: Converge
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Run the synthetic example role
+      ansible.builtin.include_role:
+        name: oko.home.example
+      vars:
+        example_state_dir: "{{ lookup('env', 'EXAMPLE_STATE_DIR') | default('/tmp/oko-home-example', true) }}"

@@ -1,0 +1,23 @@
+---
+galaxy_info:
+  role_name: example
+  namespace: oko
+  author: antesl
+  description: Synthetic example role that only creates a directory.
+  license: MIT
+  min_ansible_version: "2.15.0"
+  platforms:
+    - name: EL
+      versions:
+        - "9"
+    - name: Debian
+      versions:
+        - all
+    - name: Ubuntu
+      versions:
+        - all
+  galaxy_tags:
+    - example
+    - synthetic
+
+dependencies: []

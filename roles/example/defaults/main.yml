@@ -1,0 +1,11 @@
+---
+# Каталог, который роль создаёт. Параметр — чтобы сценарий molecule мог
+# подставить свой временный путь.
+example_state_dir: /tmp/oko-home-example
+example_broken:    "x"
+
+# Режим доступа к каталогу.
+example_directory_mode: "0755"
+
+# Заголовок страницы-примера (roles/example/templates/status.html.j2).
+example_title: oko.home.example
