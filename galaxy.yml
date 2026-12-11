@@ -1,0 +1,24 @@
+---
+namespace: oko
+name: home
+version: 0.1.0
+readme: README.md
+authors:
+  - "antesl <ateslenko+github@gmail.com>"
+description: "Ansible-роли для домашней инфраструктуры, без секретов."
+license:
+  - MIT
+license_file: LICENSE
+tags:
+  - ansible
+  - infrastructure
+  - homelab
+  - russian
+repository: https://github.com/antesl/oko-home-ansible-collection
+build_ignore:
+  - .git
+  - .gitignore
+  - .github
+  - .cache
+  - "*.tar.gz"
+  - __pycache__
