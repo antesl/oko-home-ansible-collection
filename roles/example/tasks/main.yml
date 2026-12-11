@@ -1,0 +1,16 @@
+---
+- name: Ensure the example state directory exists
+  ansible.builtin.file:
+    path: "{{ example_state_dir }}"
+    state: directory
+    mode: "{{ example_directory_mode }}"
+
+- name: Render the example status page
+  ansible.builtin.template:
+    src: status.html.j2
+    dest: "{{ example_state_dir }}/status.html"
+    mode: "0644"
+
+- name: Report the example directory
+  ansible.builtin.debug:
+    msg: "oko.home.example manages {{ example_state_dir }}"

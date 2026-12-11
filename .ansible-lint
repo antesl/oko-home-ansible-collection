@@ -1,0 +1,7 @@
+---
+# ansible-lint config for the public collection oko.home.
+#
+# The production profile is kept as is: no rule is switched off and no path is
+# skipped. Every finding has to be fixed in the code, not hidden in the
+# config.
+profile: production
