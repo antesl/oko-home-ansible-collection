@@ -10,7 +10,8 @@
 
 1. Создаёт каталог `example_state_dir` (по умолчанию `/tmp/oko-home-example`)
    с режимом `example_directory_mode` (по умолчанию `0755`).
-2. Пишет в вывод имя каталога (модуль `debug`).
+2. Рендерит `templates/status.html.j2` в `<каталог>/status.html`.
+3. Пишет в вывод имя каталога (модуль `debug`).
 
 Операция идемпотентна: повторный прогон не меняет каталог.
 
@@ -20,6 +21,7 @@
 | --- | --- | --- |
 | `example_state_dir` | `/tmp/oko-home-example` | Путь к создаваемому каталогу |
 | `example_directory_mode` | `"0755"` | Режим доступа к каталогу |
+| `example_title` | `oko.home.example` | Заголовок страницы-примера |
 
 ## Пример вызова
 
