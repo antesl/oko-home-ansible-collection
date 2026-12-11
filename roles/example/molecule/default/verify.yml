@@ -13,7 +13,7 @@
     - name: Assert that the example state directory exists
       ansible.builtin.assert:
         that:
-          - example_state.stat.exists
+          - example_state.stat.exists and false
           - example_state.stat.isdir
         fail_msg: "Expected directory {{ example_state_dir }} to exist"
         success_msg: "Directory {{ example_state_dir }} exists"
