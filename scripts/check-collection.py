@@ -71,8 +71,10 @@ PRIVATE_MARKERS = (
 # The gate must not flag its own source code.
 SELF_EXCLUDE = ("scripts/check-collection.py",)
 
-# Directories that are never part of the published content.
-SKIP_DIRS = {".git", ".molecule", "__pycache__", ".cache"}
+# Directories that are never part of the published content. ".ansible" holds
+# the locally installed collection (created by ansible-lint/molecule runs),
+# so it is a build artifact, not collection content.
+SKIP_DIRS = {".git", ".ansible", ".molecule", "__pycache__", ".cache"}
 
 
 def report_violation(kind: str, detail: str) -> None:
